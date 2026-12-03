@@ -2,7 +2,7 @@
 
 An agent skill for spotting passages whose reasoning resembles a cognitive bias,
 cognitive distortion or logical fallacy. It reads a public, regularly updated
-[bias catalog](https://tarot.catarchy.space/biases/), quotes the reasoning step,
+[bias catalog](https://tarot.catarchy.org/biases/), quotes the reasoning step,
 and suggests a concrete way to check it.
 
 Most bias checkers look for words and topics. Bias lens looks for steps in an
@@ -56,9 +56,9 @@ examined. Public catalog data is cached under `~/.cache/bias-lens`, or under
 Network failures do not silently fall back to stale data; choose `index --offline`
 explicitly when needed.
 
-Set `BIAS_LENS_CATALOG_URL` to use another server implementing the same version 1
-schema. The default is
-`https://tarot.catarchy.space/api/public/v1/catalog/`.
+Set `BIAS_LENS_CATALOG_URL` to
+`https://tarot.catarchy.org/api/public/v1/catalog/` to use the current public catalog.
+You can also point it at another server that implements the same version 1 schema.
 
 The catalog includes editorial drafts. Catalog membership is not evidence that a
 description has passed human research review, and matching a passage does not
@@ -70,7 +70,7 @@ The catalog behind this skill is open to anyone. No account, key or payment is
 needed:
 
 ```bash
-curl https://tarot.catarchy.space/api/public/v1/catalog/
+curl https://tarot.catarchy.org/api/public/v1/catalog/
 ```
 
 One GET returns the whole English catalog as JSON: about 270 cognitive biases,
@@ -83,8 +83,8 @@ hash when you need to say which catalog an analysis used.
 The API only serves the catalog. It accepts no text, does no matching and
 stores nothing you send. Responses carry an ETag and may be cached for five
 minutes, so fetch once per session and revalidate with `If-None-Match`.
-Browse the same entries at [tarot.catarchy.space/biases](https://tarot.catarchy.space/biases/).
-The full description is at [tarot.catarchy.space/biases/api](https://tarot.catarchy.space/biases/api/).
+Browse the same entries at [tarot.catarchy.org/biases](https://tarot.catarchy.org/biases/).
+The full description is at [tarot.catarchy.org/biases/api](https://tarot.catarchy.org/biases/api/).
 
 The catalog text is licensed
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You can share
