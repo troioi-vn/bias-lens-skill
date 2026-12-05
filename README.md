@@ -73,7 +73,7 @@ needed:
 curl https://tarot.catarchy.org/api/public/v1/catalog/
 ```
 
-One GET returns the whole English catalog as JSON: about 270 cognitive biases,
+One GET returns the whole English catalog as JSON: more than 470 cognitive biases,
 cognitive distortions and logical fallacies. Each entry has a stable `id`,
 `name`, `family` (`bias`, `distortion` or `fallacy`), page `url`, description
 `body`, public `examples`, research `sources` and `related` IDs. The response
@@ -88,8 +88,10 @@ The full description is at [tarot.catarchy.org/biases/api](https://tarot.catarch
 
 The catalog text is licensed
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You can share
-and adapt it if you credit "Catastrophic Thinking bias catalog" with a link and
-release adaptations under the same license.
+and adapt it if you credit "Catastrophic Thinking bias catalog" and release
+adaptations under the same license. Link each entry you reuse to its page, the
+`url` field, for example: "Normalcy bias, from the Catastrophic Thinking bias
+catalog (https://tarot.catarchy.org/biases/normalcy-bias/), CC BY-SA 4.0."
 
 ## Development
 
