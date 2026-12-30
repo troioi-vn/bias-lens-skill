@@ -1,6 +1,6 @@
 ---
 name: bias-lens
-description: Use when the user asks to check a text, draft, article, message or conversation for cognitive biases, cognitive distortions or logical fallacies, or to scan, highlight or flag reasoning that looks biased. Matches each reasoning step against a regularly updated bias catalog, quotes the flagged passages and gives a concrete check for each. Not for stereotype or fairness audits of content about groups, AI model or dataset bias, political-bias ratings of news outlets, risk-of-bias ratings of research studies, or fact-checking claims against sources. Needs python3 and read-only access to a free public catalog API; the client never sends the text being checked.
+description: Use when the user asks to check a text, draft, article, forecast, message or conversation for cognitive biases, cognitive distortions or logical fallacies, or to scan, highlight or flag reasoning that looks biased. Matches each reasoning step against a regularly updated bias catalog, quotes the flagged passages and gives a concrete check for each. Not for stereotype or fairness audits of content about groups, AI model or dataset bias, political-bias ratings of news outlets, risk-of-bias ratings of research studies, or fact-checking claims against sources. Needs python3 and read-only access to a free public catalog API; the client never sends the text being checked.
 metadata: {"openclaw": {"requires": {"bins": ["python3"]}}}
 allowed-tools: Read Bash(python3:*)
 ---
@@ -11,7 +11,7 @@ Read a text, map its reasoning, and match each reasoning step against the bias c
 
 ## 1. Map the reasoning
 
-Before you open the catalog, list the text's reasoning moves. Each move needs an exact quote (copied verbatim, so it can be highlighted), a one-line paraphrase of what it does, and its speaker when there is more than one. For long texts, read contiguous sections and keep a compact map with timestamps or line/paragraph references so coverage and later decisions can be checked. The moves to look for:
+Before you open the catalog, list the text's reasoning moves. Each move needs an exact quote (copied verbatim, so it can be highlighted), a one-line paraphrase of what it does, and its speaker when there is more than one. For long texts, read contiguous sections and keep a compact map with timestamps or line/paragraph references so coverage and later decisions can be checked. For web pages and PDFs, confirm that footnotes, collapsed sections and appendices made it into what you read, since page extraction often drops them. Read each note with the sentence it hangs on: a caveat there can remove a finding. If the main text states something flatly and only a note doubts it, report that under **Outside the catalog** as a matter of presentation. Name any part you did not read in the coverage note. The moves to look for:
 
 - **Claim:** something stated as true.
 - **Inference:** "X, so Y". Write down the hidden step that links them.
@@ -33,7 +33,9 @@ For each candidate argument, spell out the link from evidence to conclusion and 
 
 Only current, endorsed reasoning becomes a main finding. Keep useful self-reported past reasoning that is explicitly corrected for **Self-corrections**, with both the earlier step and the correction; assess the earlier step using what was knowable then, and do not present it as the speaker's current belief. When someone voices a position to rebut it, assess the rebuttal, not the voiced position.
 
-**Judge a dated text by its own date.** Note when it was written, and test each move against what was knowable then. If you know how the story ended, set that aside: a decision that turned out badly is not evidence that the reasoning was biased. If a pattern only becomes visible with later knowledge, it is not a finding. Mention it in the report as hindsight to resist, citing `hindsight-bias` or `outcome-bias`.
+In fiction, scenarios and narrative forecasts, events in the story are premises, not claims to match. A character's flawed reasoning is depicted, not endorsed, so list it under **Left out**. Look for the author's own moves where they argue that an event is plausible: forewords, explanatory boxes, footnotes, and narration that answers "why?". Treat joint authors as one speaker.
+
+**Judge a dated text by its own date.** Note when it was written, and test each move against what was knowable then. Passages added later carry their own date; when they revise the original, put both under **Self-corrections**. If you know how the story ended, set that aside: a decision that turned out badly is not evidence that the reasoning was biased. If a pattern only becomes visible with later knowledge, it is not a finding. Mention it in the report as hindsight to resist, citing `hindsight-bias` or `outcome-bias`.
 
 ## 3. Smart search
 
@@ -87,7 +89,7 @@ Before handing over the report, check it:
 - [ ] No speaker has more than five main findings, and cut findings are counted under **Left out**.
 - [ ] Corrected past reasoning sits under **Self-corrections**, not among the findings.
 - [ ] The catalog version is recorded, and `--offline` use is disclosed.
-- [ ] Every speaker and side was held to the same standard, including the one whose conclusion you agree with. If the findings land on one side only, the text should explain why, not your own view.
+- [ ] Every speaker and side was held to the same standard, including the one whose conclusion you agree with. If the text discusses you, the model doing the reading, or the company that made you, the report says so. If the findings land on one side only, the text should explain why, not your own view.
 - [ ] Nothing in the report describes the author's character or mental health.
 
 ## The script
