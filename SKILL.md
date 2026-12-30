@@ -25,7 +25,7 @@ Skip moves that are plain facts, instructions or feelings with no inference atta
 
 ## 2. Check context and ownership
 
-Before matching, review each move in its surrounding argument and mark it as current reasoning, past reasoning later corrected, someone else's reported reasoning, or a joke or rhetorical move. Count overlapping segments and repeated arguments once. A text that *explains* a bias is not committing it.
+Before matching, review each move in its surrounding argument and mark it as current reasoning, past reasoning later corrected, someone else's reported reasoning, or a joke or rhetorical move. Count overlapping segments and repeated arguments once, after comparing the evidence and caveats at each occurrence, including attached notes. Keep any correction with the version or speaker that made it. A text that *explains* a bias is not committing it.
 
 For conversations, review each speaker separately, including interviewers: their assertions, explanations and endorsed premises are eligible, while asking a question or testing another person's position does not establish endorsement. Track qualifications and corrections across that speaker's turns; another speaker's objection is context, not a retraction on their behalf. Do not assign a reported third party's reasoning to the person recounting it.
 
@@ -47,7 +47,7 @@ Entries tagged `[fallacy]` are flaws in an argument's structure, not thinking ha
 
 For each inference, estimate, attribution or comparison, find candidates by **mechanism, not topic**. A text about money is not automatically mental accounting. Ask what shortcut would produce this exact step. Shortlist two or three candidates per move at most.
 
-Then run `python3 <skill-dir>/scripts/bias_lens.py detail <id> [<id> ...]` for the shortlist. Each description contains a qualification sentence saying what the bias is *not*. If the qualification fits the passage, drop the candidate. Use the `related` links to choose between neighbours, and name the runner-up when the call is close.
+Then run `python3 <skill-dir>/scripts/bias_lens.py detail <id> [<id> ...]` for the shortlist. Check the description and examples for limits on the match. If none are explicit, ask what would distinguish this move from a reasonable one. Drop the candidate if an exclusion applies or the defining step is missing. Use the `related` links to choose between neighbours, and name the runner-up when the call is close.
 
 If a move looks flawed but no entry in the live index fits, say so in one line instead of forcing a match. Do not replace mechanism matching with substring search, which finds topics rather than reasoning steps.
 
@@ -68,7 +68,7 @@ Strength: clear / possible
 - **Step** names the inference in the text, not a trait of the writer. When the text's main conclusion rests on this step, say so; a slip in a side remark matters less than one the argument depends on.
 - **Check** is a concrete test the reader can run, in the spirit of the catalog examples. Not a confession, not "be aware of your biases".
 - **Strength:** `clear` when the passage only makes sense with this shortcut, `possible` when a reasonable reading avoids it. With `possible`, add the reasonable reading in a few words (for example "every essay chooses its words; this frame is the genre").
-- When a qualification sentence nearly applies, write the Check so it uses that sentence: name the case where the bias would not apply, then ask whether this passage is that case.
+- For a close call, make the Check test the boundary. Name the case where the bias would not apply, then ask whether this passage is that case.
 - At most five main findings per speaker, with no quota to fill. Put `clear` findings before `possible` ones, and steps the main conclusion rests on before side remarks. For conversations, group findings by speaker with unique reference numbers across the report; briefly account for a speaker with no findings so silence does not look like skipped coverage.
 
 After the findings, add these short sections. Skip any that would be empty:
